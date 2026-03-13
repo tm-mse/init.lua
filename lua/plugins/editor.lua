@@ -17,9 +17,11 @@ return {
 		}
   },
 	{
-		"rebelot/kanagawa.nvim",
+		"vague-theme/vague.nvim",
+		priority = 1000,
+		lazy = false,
 		config = function()
-			vim.cmd([[colorscheme kanagawa]])
+			vim.cmd.colorscheme 'vague'
 		end,
 	},
   {
@@ -57,21 +59,24 @@ return {
         { "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" }
     }
 	},
-	-- install without yarn or npm
 	{
-	    "iamcco/markdown-preview.nvim",
-	    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-	    ft = { "markdown" },
-	    build = function() vim.fn["mkdp#util#install"]() end,
-	},
-	-- install with yarn or npm
-	{
-	  "iamcco/markdown-preview.nvim",
-	  cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-	  build = "cd app && yarn install",
-	  init = function()
-	    vim.g.mkdp_filetypes = { "markdown" }
-	  end,
-	  ft = { "markdown" },
+		"kevinhwang91/nvim-ufo",
+		dependencies = {
+			{"kevinhwang91/promise-async"},
+		},
+		config = function ()
+			vim.o.foldcolumn = '1' -- '0' is not bad
+			vim.o.foldlevel = 99 -- Using ufo provider need a large value, feel free to decrease the value
+			vim.o.foldlevelstart = 99
+			vim.o.foldenable = true
+			vim.keymap.set('n', 'zR', require('ufo').openAllFolds)
+			vim.keymap.set('n', 'zM', require('ufo').closeAllFolds)
+
+			require('ufo').setup({
+				provider_selector = function(bufnr, filetype, buftype)
+						return {'treesitter', 'indent'}
+				end
+			})
+		end,
 	},
 }

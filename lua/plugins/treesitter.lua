@@ -17,6 +17,7 @@ return {
 														"html",
 														"hcl",
 														"terraform",
+														"yaml",
 													},
         sync_install = false,
         highlight = { enable = true },
